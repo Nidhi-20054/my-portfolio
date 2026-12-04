@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <meta name="description" content="Portfolio of Nidhi Balakrishna B, AI & Data Science student." />
+  <title>Nidhi Balakrishna B | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e7eaf1;
+      --accent: #5368d8;
+      --accent-dark: #4054c2;
+      --soft: #eef0ff;
+      --shadow: 0 18px 55px rgba(31, 42, 78, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(247,248,252,.88);
+      backdrop-filter: blur(16px); border-bottom: 1px solid rgba(231,234,241,.85);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; color: var(--ink); }
+    .hero { padding: 92px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); background: var(--soft); padding: 7px 13px; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #6c7ee5; }
+    h1 { margin: 22px 0 14px; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.1rem; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 700; font-size: .93rem; transition: .2s ease; }
+    .btn-primary { background: var(--accent); color: white; box-shadow: 0 9px 20px rgba(83,104,216,.2); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-secondary { background: white; border: 1px solid var(--line); }
+    .btn-secondary:hover { border-color: #c8cef4; transform: translateY(-2px); }
+    .profile-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .profile-card:before { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; background: #eef0ff; top: -105px; right: -85px; }
+    .avatar { position: relative; width: 116px; height: 116px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(135deg,#6678e7,#9ba7f4); color: white; font-size: 2.2rem; font-weight: 800; letter-spacing: -.06em; margin-bottom: 22px; box-shadow: 0 14px 30px rgba(83,104,216,.22); }
+    .profile-card h2 { position: relative; margin: 0 0 5px; font-size: 1.28rem; letter-spacing: -.03em; }
+    .profile-card p { position: relative; color: var(--muted); margin: 0; font-size: .94rem; }
+    .mini-line { position: relative; height: 1px; background: var(--line); margin: 22px 0; }
+    .profile-meta { position: relative; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .88rem; margin: 10px 0; }
+    .meta-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); display: grid; place-items: center; color: var(--accent); flex: 0 0 auto; }
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-kicker { color: var(--accent); font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 2.7rem); letter-spacing: -.055em; line-height: 1.15; margin: 8px 0 10px; }
+    .section-desc { color: var(--muted); max-width: 650px; margin: 0; }
+    .about-card, .info-card, .project-card, .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 30px rgba(31,42,78,.035); }
+    .about-card p { margin: 0; color: #596579; font-size: 1.03rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-card h3, .project-card h3, .contact-card h3 { margin: 0 0 8px; letter-spacing: -.025em; }
+    .info-card p, .project-card p, .contact-card p { margin: 0; color: var(--muted); }
+    .icon-box { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--soft); color: var(--accent); margin-bottom: 17px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; align-items: center; gap: 14px; font-weight: 700; }
+    .skill-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--soft); color: var(--accent); font-size: .9rem; font-weight: 800; }
+    .project-card { display: flex; gap: 22px; align-items: flex-start; }
+    .project-symbol { flex: 0 0 58px; width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center; background: linear-gradient(135deg,#e9ecff,#f5f6ff); color: var(--accent); font-size: 1.4rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { background: #f2f4f8; color: #596579; padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 650; }
+    .achievement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; }
+    .contact-links { display: grid; gap: 12px; }
+    .contact-link { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted); overflow-wrap: anywhere; transition: .2s; }
+    .contact-link:hover { border-color: #c8cef4; color: var(--accent); background: #fbfbff; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .hero { padding: 64px 0 48px; }
+      .hero-grid, .two-col, .contact-wrap { grid-template-columns: 1fr; gap: 24px; }
+      .profile-card { max-width: 480px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      section { padding: 55px 0; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 30px, 1100px); }
+      .skills-grid, .achievement-grid { grid-template-columns: 1fr; }
+      .project-card { flex-direction: column; }
+      .about-card, .info-card, .project-card, .contact-card { padding: 22px; }
+      h1 { font-size: 2.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">NB<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Welcome to my portfolio</div>
+          <h1>Hi, I'm<br><span>Nidhi Balakrishna B.</span></h1>
+          <p class="hero-copy">AI &amp; Data Science Student with an interest in programming, technology and building meaningful solutions.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="profile-card reveal" aria-label="Profile summary">
+          <div class="avatar" aria-hidden="true">NB</div>
+          <h2>Nidhi Balakrishna B</h2>
+          <p>AI &amp; Data Science Student</p>
+          <div class="mini-line"></div>
+          <div class="profile-meta"><span class="meta-icon">⌂</span> Sambhram Institute of Technology</div>
+          <div class="profile-meta"><span class="meta-icon">✉</span> <a href="mailto:nidhigangathkar103@gmail.com">Email me</a></div>
+          <div class="profile-meta"><span class="meta-icon">⌘</span> Python · Java · C</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">A little about me</div>
+          <h2 class="section-title">Curious by nature.<br>Driven to keep learning.</h2>
+          <p class="section-desc">A quick introduction and the areas that shape my learning journey.</p>
+        </div>
+        <div class="about-card reveal">
+          <p>I’m an AI &amp; Data Science student passionate about technology, problem-solving and innovation. I’m interested in building practical solutions using AI and emerging technologies, while continuously learning and strengthening my technical skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Education</div>
+          <h2 class="section-title">My learning journey</h2>
+        </div>
+        <div class="two-col">
+          <article class="info-card reveal">
+            <div class="icon-box" aria-hidden="true">▤</div>
+            <h3>Sambhram Institute of Technology</h3>
+            <p>AI &amp; Data Science</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon-box" aria-hidden="true">✦</div>
+            <h3>Learning mindset</h3>
+            <p>Strengthening technical foundations through hands-on practice, projects, hackathons and courses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">What I work with</div>
+          <h2 class="section-title">Technical skills</h2>
+          <p class="section-desc">Programming languages I’m currently familiar with.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill reveal"><span class="skill-mark">Py</span> Python</div>
+          <div class="skill reveal"><span class="skill-mark">Ja</span> Java</div>
+          <div class="skill reveal"><span class="skill-mark">C</span> C</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Selected work</div>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-desc">A project from my learning and development journey.</p>
+        </div>
+        <article class="project-card reveal">
+          <div class="project-symbol" aria-hidden="true">✧</div>
+          <div>
+            <h3>Ashankura BEL School – Vision Smart Way</h3>
+            <p>Project entry. A fuller description, your role, the problem it addresses and the technologies used can be added when you share those details.</p>
+            <div class="tag-row">
+              <span class="tag">Project</span>
+              <span class="tag">Vision Smart Way</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Growth &amp; experience</div>
+          <h2 class="section-title">Achievements &amp; learning</h2>
+        </div>
+        <div class="achievement-grid">
+          <article class="info-card reveal">
+            <div class="icon-box" aria-hidden="true">🏆</div>
+            <h3>Hackathons</h3>
+            <p>Participating in hackathons to collaborate, explore ideas and gain practical problem-solving experience.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon-box" aria-hidden="true">◇</div>
+            <h3>Courses &amp; certifications</h3>
+            <p>Continuously learning through courses and developing a stronger foundation in technology.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Let's connect</div>
+          <h2 class="section-title">Have an idea or opportunity?</h2>
+          <p class="section-desc">Feel free to reach out or connect with me through the links below.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-card reveal">
+            <div class="icon-box" aria-hidden="true">✉</div>
+            <h3>Get in touch</h3>
+            <p>I’m happy to connect, learn and explore opportunities to work on interesting ideas.</p>
+          </div>
+          <div class="contact-links reveal">
+            <a class="contact-link" href="mailto:nidhigangathkar103@gmail.com"><span class="meta-icon">✉</span><span>nidhigangathkar103@gmail.com</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/nidhi-gowda-4a69723a5" target="_blank" rel="noopener noreferrer"><span class="meta-icon">in</span><span>LinkedIn profile ↗</span></a>
+            <a class="contact-link" href="https://github.com/Nidhi-20054" target="_blank" rel="noopener noreferrer"><span class="meta-icon">⌘</span><span>GitHub profile ↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Nidhi Balakrishna B. All rights reserved.</span>
+      <span>Designed with care.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
